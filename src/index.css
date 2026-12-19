@@ -13,5 +13,6 @@
 .btn-primary
 {
     background : var(--background-image-brand-gradient);
-    border:none
+    border:none;
+    box-shadow: none;
 }

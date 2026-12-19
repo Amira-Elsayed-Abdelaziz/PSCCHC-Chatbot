@@ -155,19 +155,19 @@ export default function ChatbotWidget() {
             onSubmit={handleSend}
             className="border-t border-base-300 bg-base-100 p-3"
           >
-            <div className="join w-full">
+            <div className="join w-full ">
               <textarea
 
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type a message..."
-                className="resize-none input input-bordered input-sm join-item w-full   focus:outline-none text-sm "
+                className="resize-none input input-bordered input-sm join-item w-60 focus:outline-none text-base  "
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isReplying}
-                className="btn btn-primary join-item btn-sm"
+                className="btn btn-primary join-item btn-sm w-20 text-sm"
               >
                 Send
               </button>

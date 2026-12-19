@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { main } from "./chatbot/index";
 import Markdown from 'react-markdown';
+import { PiChatTeardropTextDuotone,PiChatTeardropSlashDuotone  } from "react-icons/pi";
+
+
 
 export default function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(true);
@@ -79,17 +82,23 @@ export default function ChatbotWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end ">
       {/* Collapsible Chat Window */}
       {isOpen && (
         <div className="mb-3 flex h-[480px] w-80 sm:w-96 flex-col overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-2xl transition-all">
           {/* 1. Header & Collapse Button */}
-          <div className="navbar min-h-14 bg-primary px-4 text-primary-content">
+          <div className="navbar min-h-14 bg-brand-gradient px-4 text-primary-content">
             <div className="flex-1 items-center gap-2">
       
               <div>
-                <h3 className="text-sm font-bold leading-tight">Assistant</h3>
-                <p className="text-xs opacity-80">Online</p>
+                <h3 className="text-sm font-bold leading-tight">PSCCHC Assistant</h3>
+                <div className="flex items-center gap-1">
+                 <span class="relative flex size-3">
+  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+  <span class="relative inline-flex size-3 rounded-full bg-emerald-500"></span>
+</span>
+                <p className="text-xs opacity-80"> Online</p>
+              </div>
               </div>
             </div>
             <button
@@ -110,15 +119,15 @@ export default function ChatbotWidget() {
                   msg.sender === "user" ? "chat-end" : "chat-start"
                 }`}
               >
-                <div className="chat-header mb-1 text-xs opacity-60">
-                  {msg.sender === "user" ? "You" : "Assistant"}
+                <div className="chat-header mb-1 text-xs opacity-60 ">
+                  {msg.sender === "user" ? "You" : "PSCCHC Assistant"}
                   <time className="ml-1">{msg.time}</time>
                 </div>
                 <div
                   className={`chat-bubble text-sm  ${
                     msg.sender === "user"
                       ? "chat-bubble-primary"
-                      : "bg-base-100 text-base-content shadow-sm"
+                      : "bg-base-100 text-base-content shadow-sm card "
                   }`}
                 >
                      <Markdown>{typeof msg.text === "string" ? msg.text : ""}</Markdown>
@@ -147,12 +156,13 @@ export default function ChatbotWidget() {
             className="border-t border-base-300 bg-base-100 p-3"
           >
             <div className="join w-full">
-              <input
+              <textarea
+
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type a message..."
-                className="input input-bordered join-item w-full input-sm focus:outline-none"
+                className="resize-none input input-bordered input-sm join-item w-full   focus:outline-none text-sm "
               />
               <button
                 type="submit"
@@ -169,26 +179,29 @@ export default function ChatbotWidget() {
       {/* Floating Toggle Button (Reopens when collapsed) */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="btn btn-circle btn-primary btn-lg shadow-lg"
+        className="btn btn-circle bg-brand-gradient btn-lg shadow-lg"
         aria-label="Toggle chatbot"
       >
         {isOpen ? (
-          <span className="text-xl">⌄</span>
+          <span className="text-xl"><PiChatTeardropSlashDuotone className="h-8 w-8 text-white" />
+</span>
         ) : (
-          <svg
-            xmlns="http://w3.org"
-            className="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
-            />
-          </svg>
+         <PiChatTeardropTextDuotone  className="h-8 w-8 text-white" />
+
+          // <svg
+          //   xmlns="http://w3.org"
+          //   className="h-6 w-6"
+          //   fill="none"
+          //   viewBox="0 0 24 24"
+          //   stroke="currentColor"
+          // >
+          //   <path
+          //     strokeLinecap="round"
+          //     strokeLinejoin="round"
+          //     strokeWidth={2}
+          //     d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+          //   />
+          // </svg>
         )}
       </button>
     </div>

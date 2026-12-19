@@ -1,3 +1,17 @@
 @import "tailwindcss";
 @plugin "daisyui";
-@plugin "@tailwindcss/typography"
+@plugin "@tailwindcss/typography";
+
+
+@theme {
+  --background-image-brand-gradient: linear-gradient(to right, rgb(42, 50, 74), rgb(0, 77, 122), rgb(0, 135, 147));
+}
+.chat-bubble-primary,.chat-bubble-primary::before 
+{
+    background : var(--background-image-brand-gradient);
+}
+.btn-primary
+{
+    background : var(--background-image-brand-gradient);
+    border:none
+}

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { main } from "./chatbot/index";
+import Markdown from 'react-markdown';
 
 export default function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(true);
@@ -25,14 +26,15 @@ export default function ChatbotWidget() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isReplying, isOpen]);
 
-  const handleSend = (e) => {
+  const handleSend = async (e) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    const userText = input.trim();
+    if (!userText || isReplying) return;
 
     const userMessage = {
       id: Date.now(),
       sender: "user",
-      text: input.trim(),
+      text: userText,
       time: new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
@@ -43,20 +45,37 @@ export default function ChatbotWidget() {
     setInput("");
     setIsReplying(true);
 
-    // Simulate bot reply delay
-    setTimeout(() => {
+    try {
+      // 1. Await the actual string response from main() instead of storing a Promise
+      const replyText = await main(userText);
+
       const botMessage = {
         id: Date.now() + 1,
         sender: "bot",
-        text: main(input.trim()),
+        text: replyText,
         time: new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",
         }),
       };
       setMessages((prev) => [...prev, botMessage]);
+    } catch (error) {
+      console.error("Chatbot error:", error);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          sender: "bot",
+          text: "Sorry, something went wrong while fetching the answer. Please try again.",
+          time: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        },
+      ]);
+    } finally {
       setIsReplying(false);
-    }, 1500);
+    }
   };
 
   return (
@@ -96,13 +115,13 @@ export default function ChatbotWidget() {
                   <time className="ml-1">{msg.time}</time>
                 </div>
                 <div
-                  className={`chat-bubble text-sm ${
+                  className={`chat-bubble text-sm  ${
                     msg.sender === "user"
                       ? "chat-bubble-primary"
                       : "bg-base-100 text-base-content shadow-sm"
                   }`}
                 >
-                  {msg.text}
+                     <Markdown>{typeof msg.text === "string" ? msg.text : ""}</Markdown>
                 </div>
               </div>
             ))}

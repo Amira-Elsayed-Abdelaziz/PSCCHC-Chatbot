@@ -16,11 +16,13 @@
     "daisyui": "^5.8.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@babel/core": "^7.29.19",
     "@rolldown/plugin-babel": "^0.3.2",
+    "@tailwindcss/typography": "^0.5.20",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

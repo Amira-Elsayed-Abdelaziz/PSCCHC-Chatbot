@@ -142,7 +142,7 @@ export default function ChatbotWidget() {
                   Assistant is replying...
                 </div>
                 <div className="chat-bubble bg-base-100 text-base-content shadow-sm flex items-center">
-                  <span className="loading loading-dots loading-sm text-primary"></span>
+                  <span className="loading loading-dots loading-sm text-[#008793]"></span>
                 </div>
               </div>
             )}
